@@ -11,8 +11,8 @@ use crate::{
     theme,
 };
 
-pub const WIDTH: u16 = 96;
-pub const HEIGHT: u16 = 31;
+pub const WIDTH: u16 = 112;
+pub const HEIGHT: u16 = 38;
 
 pub fn draw(profile: &ProfileData) -> Buffer {
     let area = Rect::new(0, 0, WIDTH, HEIGHT);
@@ -22,7 +22,7 @@ pub fn draw(profile: &ProfileData) -> Buffer {
         .title_alignment(Alignment::Left)
         .border_style(Style::default().fg(theme::BLUE))
         .title(Span::styled(
-            "  iwasraisedonedm :: profile workspace  ",
+            "  QUESTICLES :: NEXUS OPERATIONS WORKSPACE  ",
             Style::default().fg(theme::PURPLE).bold(),
         ));
     let inner = outer.inner(area);
@@ -45,10 +45,11 @@ pub fn draw(profile: &ProfileData) -> Buffer {
                 Style::default().fg(theme::FG).bold(),
             ),
             Span::styled(
-                "  /  building across the stack",
+                "  /  frontend · backend · systems integration",
                 Style::default().fg(theme::MUTED),
             ),
         ]),
+        Line::from("AI agents  ·  workflow / automation").fg(theme::CYAN),
         Line::from(format!(
             "{} public repos  ·  {} followers  ·  github.com/{}",
             profile.public_repos, profile.followers, profile.login
@@ -57,15 +58,18 @@ pub fn draw(profile: &ProfileData) -> Buffer {
     ])
     .render(intro, &mut buf);
 
-    let columns = Layout::horizontal([
-        Constraint::Percentage(33),
-        Constraint::Percentage(34),
-        Constraint::Percentage(33),
-    ])
-    .spacing(1)
-    .areas::<3>(modules);
-    for (module, column) in crate::modules::registry().into_iter().zip(columns) {
-        module.render(column, &mut buf, profile);
+    let [top, bottom] = Layout::vertical([Constraint::Percentage(50), Constraint::Percentage(50)])
+        .spacing(1)
+        .areas::<2>(modules);
+    let top_row = Layout::horizontal([Constraint::Fill(1), Constraint::Fill(1)])
+        .spacing(1)
+        .areas::<2>(top);
+    let bottom_row = Layout::horizontal([Constraint::Fill(1), Constraint::Fill(1)])
+        .spacing(1)
+        .areas::<2>(bottom);
+    let panels = [top_row[0], top_row[1], bottom_row[0], bottom_row[1]];
+    for (module, panel) in crate::modules::registry().into_iter().zip(panels) {
+        module.render(panel, &mut buf, profile);
     }
 
     let source_line = match profile.source_status {
@@ -86,7 +90,14 @@ pub fn draw(profile: &ProfileData) -> Buffer {
         ]),
     };
     Paragraph::new(vec![
-        Line::from("────────────────────────────────────────────────────────────────────────────────────────────").fg(theme::PANEL_BORDER),
+        Line::from(vec![
+            Span::styled("FEATURED  ", Style::default().fg(theme::COMMENT)),
+            Span::styled("payram", Style::default().fg(theme::GREEN).bold()),
+            Span::styled(
+                "  ·  Pay · Transfer · Manage · Track  ·  payram-six.vercel.app",
+                Style::default().fg(theme::MUTED),
+            ),
+        ]),
         source_line,
     ])
     .render(footer, &mut buf);

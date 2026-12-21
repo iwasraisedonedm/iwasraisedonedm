@@ -24,7 +24,7 @@ impl ProfileData {
         Self {
             login: "iwasraisedonedm".into(),
             followers: 1,
-            public_repos: 1,
+            public_repos: 2,
             featured_repo: RepositoryData {
                 name: "payram".into(),
                 description: Some("Pay · Transfer · Manage · Track".into()),

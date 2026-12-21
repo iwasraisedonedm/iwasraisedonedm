@@ -1,22 +1,30 @@
 <div align="center">
 
-# iwasraisedonedm
+# questicles · Nexus Operations
 
-<img src="https://iwasraisedonedm-profile-tui.questicles.workers.dev/tui.svg?v=bd1a242" width="850" alt="A terminal-style dashboard showing my profile, featured project, and full stack development focus" />
+<img src="https://iwasraisedonedm-profile-tui.questicles.workers.dev/tui.svg?v=stack-v2" width="980" alt="Tokyo Night terminal dashboard for questicles at Nexus Operations, showing full stack development specialties and tools" />
 
-**Full stack developer** · building across the stack, from interface to deployment.
+**Full stack developer** · frontend / backend · systems integration · AI agents · workflow automation
 
-[Projects](#projects) · [Stack](#stack) · [GitHub](https://github.com/iwasraisedonedm)
+[User: questicles](https://github.com/iwasraisedonedm) · [Org: Nexus Operations](https://github.com/nexusoperations) · [nexusoperations.tech](https://nexusoperations.tech)
 
 </div>
+
+## Specialties
+
+- **Full stack development** — frontend and backend systems.
+- **Systems integration** — connecting APIs, services, and product workflows.
+- **AI agents** — agent-powered tools and automation.
+- **Workflow automation** — reducing repetitive work and improving delivery.
+
+## Stack
+
+- **Frontend:** TypeScript, JavaScript, React, Next.js, Astro, TanStack, HTML, CSS, Tailwind CSS.
+- **Backend and systems:** Rust, Go, Python, FastAPI.
 
 ## Projects
 
 - **[payram](https://github.com/iwasraisedonedm/payram)** — Pay · Transfer · Manage · Track. [Live demo](https://payram-six.vercel.app/).
-
-## Stack
-
-I work across interfaces, APIs, data, and cloud delivery. The profile dashboard reads public GitHub data for repository and account details.
 
 ## Contact
 
