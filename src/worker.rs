@@ -34,7 +34,15 @@ async fn fetch(req: Request, _env: Env, _ctx: Context) -> Result<Response> {
     } else {
         ui::draw(&profile)
     };
-    let image = svg::render(&layout);
+    let dark = req
+        .url()?
+        .query_pairs()
+        .any(|(key, value)| key == "theme" && value == "dark");
+    let image = if dark {
+        svg::render_dark(&layout)
+    } else {
+        svg::render(&layout)
+    };
     svg_response(image)
 }
 
