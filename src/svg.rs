@@ -84,14 +84,10 @@ fn draw_terminal_shape(
     let path = match symbol {
         "─" | "━" => format!("M{x} {center_y}H{edge_x}"),
         "│" | "┃" => format!("M{center_x} {y}V{edge_y}"),
-        "╭" => format!("M{center_x} {y}V{center_y}H{edge_x}"),
-        "╮" => format!("M{x} {center_y}H{center_x}V{y}"),
-        "╰" => format!("M{center_x} {edge_y}V{center_y}H{edge_x}"),
-        "╯" => format!("M{x} {center_y}H{center_x}V{edge_y}"),
-        "┏" => format!("M{center_x} {y}V{center_y}H{edge_x}"),
-        "┓" => format!("M{x} {center_y}H{center_x}V{y}"),
-        "┗" => format!("M{center_x} {edge_y}V{center_y}H{edge_x}"),
-        "┛" => format!("M{x} {center_y}H{center_x}V{edge_y}"),
+        "╭" | "┏" => format!("M{center_x} {center_y}V{edge_y}H{edge_x}"),
+        "╮" | "┓" => format!("M{x} {center_y}H{center_x}V{edge_y}"),
+        "╰" | "┗" => format!("M{center_x} {y}V{center_y}H{edge_x}"),
+        "╯" | "┛" => format!("M{x} {center_y}H{center_x}V{y}"),
         "●" => {
             let _ = write!(
                 svg,
@@ -186,6 +182,7 @@ mod tests {
         buffer.set_string(0, 0, "┏━┓", Style::default().fg(theme::BLUE));
         let svg = render(&buffer);
         assert_eq!(svg.matches("<path ").count(), 3);
+        assert!(svg.contains("d=\"M4.25 9V18H8.5\""));
         assert!(!svg.contains("<text x=\"0\""));
     }
 }
