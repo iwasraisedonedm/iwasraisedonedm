@@ -24,7 +24,16 @@ async fn fetch(req: Request, _env: Env, _ctx: Context) -> Result<Response> {
             ProfileData::fallback()
         }
     };
-    let image = svg::render(&ui::draw(&profile));
+    let mobile = req
+        .url()?
+        .query_pairs()
+        .any(|(key, value)| key == "layout" && value == "mobile");
+    let layout = if mobile {
+        ui::draw_mobile(&profile)
+    } else {
+        ui::draw(&profile)
+    };
+    let image = svg::render(&layout);
     svg_response(image)
 }
 

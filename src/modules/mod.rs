@@ -25,7 +25,7 @@ pub(super) fn panel(title: &'static str, area: Rect, buf: &mut Buffer) -> Rect {
         .title_alignment(Alignment::Left)
         .border_style(Style::default().fg(crate::theme::PANEL_BORDER))
         .title(Span::styled(
-            format!("  {title} "),
+            format!("        {title} "),
             Style::default().fg(crate::theme::PURPLE).bold(),
         ));
     let inner = block.inner(area);

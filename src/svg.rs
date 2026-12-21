@@ -1,38 +1,44 @@
 use std::fmt::Write;
 
 use base64::{Engine, engine::general_purpose::STANDARD};
-use ratatui::{
-    buffer::Buffer,
-    style::{Color, Modifier},
-};
+use ratatui::{buffer::Buffer, style::Color};
 
 use crate::theme;
 
 const CELL_W: f32 = 8.5;
-const CELL_H: f32 = 18.0;
+const DESKTOP_CELL_H: f32 = 18.0;
+const MOBILE_CELL_H: f32 = 24.0;
 const PAD: f32 = 12.0;
-const TINY5: &[u8] = include_bytes!("../assets/Tiny5-Latin.woff2");
+const JETBRAINS_MONO: &[u8] = include_bytes!("../assets/JetBrainsMono-Latin.woff2");
 
 pub fn render(buffer: &Buffer) -> String {
+    let mobile = buffer.area.width == 68 && buffer.area.height == 69;
+    let cell_h = if mobile {
+        MOBILE_CELL_H
+    } else {
+        DESKTOP_CELL_H
+    };
+    let font_size = if mobile { 18 } else { 12 };
+    let baseline = if mobile { 20.0 } else { 14.0 };
     let width = buffer.area.width as f32 * CELL_W + PAD * 2.0;
-    let height = buffer.area.height as f32 * CELL_H + PAD * 2.0;
-    let font = STANDARD.encode(TINY5);
+    let height = buffer.area.height as f32 * cell_h + PAD * 2.0;
+    let font = STANDARD.encode(JETBRAINS_MONO);
     let background = to_rgb(theme::BG).unwrap_or_else(|| "#1A1B26".into());
     let mut svg = String::new();
     let _ = write!(
         svg,
-        r##"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc" font-family="Tiny5,monospace" font-size="11" shape-rendering="crispEdges" text-rendering="geometricPrecision"><title id="title">iwasraisedonedm GitHub profile console</title><desc id="desc">A Tokyo Night terminal dashboard with about, projects, and stack panels.</desc><defs><style>@font-face{{font-family:Tiny5;src:url(data:font/woff2;base64,{font}) format('woff2');font-style:normal;font-weight:400;}}</style></defs><rect width="100%" height="100%" rx="12" fill="{background}"/><g transform="translate({PAD} {PAD})">"##
+        r##"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc" font-family="JetBrains Mono,monospace" font-size="{font_size}" font-weight="400" shape-rendering="crispEdges" text-rendering="geometricPrecision"><title id="title">questicles · Nexus Operations profile</title><desc id="desc">Tokyo Night coding dashboard for web development, web design, systems integration, AI agents, workflow engineering, and TUI and ASCII art interests.</desc><defs><style>@font-face{{font-family:'JetBrains Mono';src:url(data:font/woff2;base64,{font}) format('woff2');font-style:normal;font-weight:400;}}</style></defs><rect width="100%" height="100%" rx="12" fill="{background}"/><g transform="translate({PAD} {PAD})">"##
     );
 
     for y in buffer.area.top()..buffer.area.bottom() {
         for x in buffer.area.left()..buffer.area.right() {
             let cell = &buffer[(x, y)];
             let px = (x - buffer.area.left()) as f32 * CELL_W;
-            let py = (y - buffer.area.top()) as f32 * CELL_H;
+            let py = (y - buffer.area.top()) as f32 * cell_h;
             if let Some(rgb) = to_rgb(cell.bg) {
                 let _ = write!(
                     svg,
-                    r#"<rect x="{px}" y="{py}" width="{CELL_W}" height="{CELL_H}" fill="{rgb}"/>"#
+                    r#"<rect x="{px}" y="{py}" width="{CELL_W}" height="{cell_h}" fill="{rgb}"/>"#
                 );
             }
 
@@ -41,18 +47,13 @@ pub fn render(buffer: &Buffer) -> String {
                 continue;
             }
             let color = to_rgb(cell.fg).unwrap_or_else(|| "#C0CAF5".into());
-            if draw_terminal_shape(&mut svg, symbol, px, py, &color) {
+            if draw_terminal_shape(&mut svg, symbol, px, py, cell_h, &color) {
                 continue;
             }
-            let weight = if cell.modifier.contains(Modifier::BOLD) {
-                " font-weight=\"700\""
-            } else {
-                ""
-            };
             let _ = write!(
                 svg,
-                r#"<text x="{px}" y="{}" fill="{color}"{weight}>{}</text>"#,
-                py + 13.0,
+                r#"<text x="{px}" y="{}" fill="{color}">{}</text>"#,
+                py + baseline,
                 escape(symbol)
             );
         }
@@ -61,11 +62,18 @@ pub fn render(buffer: &Buffer) -> String {
     svg
 }
 
-fn draw_terminal_shape(svg: &mut String, symbol: &str, x: f32, y: f32, color: &str) -> bool {
+fn draw_terminal_shape(
+    svg: &mut String,
+    symbol: &str,
+    x: f32,
+    y: f32,
+    cell_h: f32,
+    color: &str,
+) -> bool {
     let center_x = x + CELL_W / 2.0;
-    let center_y = y + CELL_H / 2.0;
+    let center_y = y + cell_h / 2.0;
     let edge_x = x + CELL_W;
-    let edge_y = y + CELL_H;
+    let edge_y = y + cell_h;
     let path = match symbol {
         "─" | "━" => format!("M{x} {center_y}H{edge_x}"),
         "│" | "┃" => format!("M{center_x} {y}V{edge_y}"),
@@ -133,17 +141,28 @@ mod tests {
     use ratatui::{buffer::Buffer, layout::Rect, style::Style};
 
     #[test]
-    fn emits_tiny5_svg_and_escapes_markup() {
+    fn emits_jetbrains_mono_svg_and_escapes_markup() {
         let mut buffer = Buffer::empty(Rect::new(0, 0, 4, 1));
         buffer.set_string(0, 0, "A<&", Style::default().fg(Color::White));
         let svg = render(&buffer);
         assert!(svg.starts_with("<svg xmlns=\"http://www.w3.org/2000/svg\""));
-        assert!(svg.contains("font-family=\"Tiny5,monospace\""));
+        assert!(svg.contains("font-family=\"JetBrains Mono,monospace\""));
         assert!(svg.contains("data:font/woff2;base64,"));
+        assert!(svg.contains("font-weight=\"400\""));
+        assert!(!svg.contains("font-weight=\"700\""));
         assert!(svg.contains("fill=\"#1A1B26\""));
         assert!(svg.contains("&lt;"));
         assert!(svg.contains("&amp;"));
         assert!(svg.contains("</svg>"));
+    }
+
+    #[test]
+    fn mobile_svg_uses_a_narrow_viewport_and_larger_type() {
+        let mut buffer = Buffer::empty(Rect::new(0, 0, 68, 69));
+        buffer.set_string(0, 0, "Mobile", Style::default().fg(Color::White));
+        let svg = render(&buffer);
+        assert!(svg.contains("width=\"602\" height=\"1680\""));
+        assert!(svg.contains("font-size=\"18\""));
     }
 
     #[test]
