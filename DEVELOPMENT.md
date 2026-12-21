@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-The Rust preview is written to `preview/profile.svg`. The Worker serves the dynamic version at `/tui.svg` and reads public GitHub account and repository details. It caches upstream GitHub responses for five minutes and lets browsers and CDNs cache the rendered SVG for five minutes, with a short stale window. SVG output embeds the Tiny5 font under its SIL Open Font License, so GitHub viewers get the same small pixel-style lettering without a system font dependency.
+The Rust preview is written to `preview/profile.svg`. The Worker serves the dynamic version at `/tui.svg` and reads public GitHub account and repository details. It caches upstream GitHub responses for five minutes and lets browsers and CDNs cache the rendered SVG for five minutes, with a short stale window. When GitHub data cannot be fetched, it renders the built-in public profile snapshot instead. SVG output embeds the Tiny5 font under its SIL Open Font License, so GitHub viewers get the same small pixel-style lettering without a system font dependency.
 
 ## Add a module
 

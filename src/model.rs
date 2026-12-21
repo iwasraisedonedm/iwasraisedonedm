@@ -33,7 +33,7 @@ impl ProfileData {
                 url: "https://github.com/iwasraisedonedm/payram".into(),
                 homepage: Some("https://payram-six.vercel.app".into()),
             },
-            source_status: DataStatus::Unavailable,
+            source_status: DataStatus::Snapshot,
         }
     }
 }
@@ -61,6 +61,6 @@ mod tests {
             profile.featured_repo.url,
             "https://github.com/iwasraisedonedm/payram"
         );
-        assert_eq!(profile.source_status, DataStatus::Unavailable);
+        assert_eq!(profile.source_status, DataStatus::Snapshot);
     }
 }

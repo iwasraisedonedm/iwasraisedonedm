@@ -98,9 +98,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn fallback_draws_an_api_unavailable_state() {
+    fn fallback_draws_a_profile_snapshot_state() {
         let buffer = draw(&ProfileData::fallback());
         let text: String = buffer.content.iter().map(|cell| cell.symbol()).collect();
-        assert!(text.contains("API UNAVAILABLE"));
+        assert!(text.contains("PROFILE SNAPSHOT"));
     }
 }
