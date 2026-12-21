@@ -165,7 +165,7 @@ mod tests {
 
     #[test]
     fn mobile_svg_uses_a_narrow_viewport_and_larger_type() {
-        let mut buffer = Buffer::empty(Rect::new(0, 0, 68, 69));
+        let mut buffer = Buffer::empty(Rect::new(0, 0, 68, 52));
         buffer.set_string(0, 0, "Mobile", Style::default().fg(Color::White));
         let svg = render(&buffer);
         assert!(svg.contains("width=\"676.8\" height=\"1168\""));
