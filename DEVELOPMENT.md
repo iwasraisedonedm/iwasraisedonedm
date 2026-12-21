@@ -26,3 +26,5 @@ npm run deploy
 ```
 
 The profile README uses `<picture>` to select the stacked layout on narrow screens. Cloudflare Access has a public bypass scoped only to the image path; the rest of the account's Workers remain behind the existing account-member policy. Keep the Worker path and Access application destination in sync if either changes.
+
+GitHub Actions runs formatting, unit tests, a Wasm target check, and a Wrangler dry-run on pushes to `main`, pull requests, and manual dispatches. It has read-only repository permissions and does not deploy.
