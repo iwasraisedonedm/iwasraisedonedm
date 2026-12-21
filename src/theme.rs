@@ -1,0 +1,13 @@
+use ratatui::style::Color;
+
+pub const BG: Color = Color::Rgb(0x1A, 0x1B, 0x26);
+pub const PANEL_BORDER: Color = Color::Rgb(0x41, 0x48, 0x68);
+pub const BLUE: Color = Color::Rgb(0x7A, 0xA2, 0xF7);
+pub const PURPLE: Color = Color::Rgb(0xBB, 0x9A, 0xF7);
+pub const CYAN: Color = Color::Rgb(0x7D, 0xCF, 0xFF);
+pub const GREEN: Color = Color::Rgb(0x9E, 0xCE, 0x6A);
+pub const YELLOW: Color = Color::Rgb(0xE0, 0xAF, 0x68);
+pub const RED: Color = Color::Rgb(0xF7, 0x76, 0x8E);
+pub const FG: Color = Color::Rgb(0xC0, 0xCA, 0xF5);
+pub const MUTED: Color = Color::Rgb(0x9A, 0xA5, 0xCE);
+pub const COMMENT: Color = Color::Rgb(0x56, 0x5F, 0x89);
