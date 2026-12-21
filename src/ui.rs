@@ -12,7 +12,7 @@ use crate::{
 };
 
 pub const WIDTH: u16 = 112;
-pub const HEIGHT: u16 = 38;
+pub const HEIGHT: u16 = 42;
 
 pub fn draw(profile: &ProfileData) -> Buffer {
     let area = Rect::new(0, 0, WIDTH, HEIGHT);
@@ -45,11 +45,11 @@ pub fn draw(profile: &ProfileData) -> Buffer {
                 Style::default().fg(theme::FG).bold(),
             ),
             Span::styled(
-                "  /  frontend · backend · systems integration",
+                "  /  web development · web design · systems integration",
                 Style::default().fg(theme::MUTED),
             ),
         ]),
-        Line::from("AI agents  ·  agent / prompt / context engineering").fg(theme::CYAN),
+        Line::from("AI agents  ·  workflow optimization · automation").fg(theme::CYAN),
         Line::from(format!(
             "{} public repos  ·  {} followers  ·  github.com/{}",
             profile.public_repos, profile.followers, profile.login

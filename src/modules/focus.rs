@@ -47,6 +47,18 @@ impl ProfileModule for Focus {
                 Span::styled("CONTEXT    ", Style::default().fg(theme::CYAN).bold()),
                 Span::styled("context engineering", Style::default().fg(theme::FG)),
             ]),
+            Line::from(vec![
+                Span::styled("WEB DEV    ", Style::default().fg(theme::BLUE).bold()),
+                Span::styled("web development", Style::default().fg(theme::FG)),
+            ]),
+            Line::from(vec![
+                Span::styled("WEB DESIGN ", Style::default().fg(theme::YELLOW).bold()),
+                Span::styled("interfaces · UX", Style::default().fg(theme::FG)),
+            ]),
+            Line::from(vec![
+                Span::styled("INTERESTS  ", Style::default().fg(theme::GREEN).bold()),
+                Span::styled("TUI · ASCII art", Style::default().fg(theme::FG)),
+            ]),
         ])
         .render(inner, buf);
     }
