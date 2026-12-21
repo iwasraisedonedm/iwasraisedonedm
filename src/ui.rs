@@ -100,16 +100,29 @@ fn draw_layout(profile: &ProfileData, mobile: bool) -> Buffer {
             module.render(panel, &mut buf, profile);
         }
     } else {
-        let [top, bottom] = Layout::vertical([Constraint::Length(14), Constraint::Length(9)])
+        let [left, right] = Layout::horizontal([Constraint::Fill(1), Constraint::Fill(1)])
             .spacing(1)
             .areas::<2>(modules);
-        let top_row = Layout::horizontal([Constraint::Fill(1), Constraint::Fill(1)])
-            .spacing(1)
-            .areas::<2>(top);
-        let bottom_row = Layout::horizontal([Constraint::Fill(1), Constraint::Fill(1)])
-            .spacing(1)
-            .areas::<2>(bottom);
-        let panels = [top_row[0], top_row[1], bottom_row[0], bottom_row[1]];
+        let left_panels = Layout::vertical([
+            Constraint::Length(9),
+            Constraint::Length(7),
+            Constraint::Fill(1),
+        ])
+        .spacing(1)
+        .areas::<3>(left);
+        let right_panels = Layout::vertical([
+            Constraint::Length(14),
+            Constraint::Length(8),
+            Constraint::Fill(1),
+        ])
+        .spacing(1)
+        .areas::<3>(right);
+        let panels = [
+            left_panels[0],
+            right_panels[0],
+            left_panels[1],
+            right_panels[1],
+        ];
         for (module, panel) in crate::modules::registry().into_iter().zip(panels) {
             module.render(panel, &mut buf, profile);
         }
@@ -161,6 +174,23 @@ fn draw_layout(profile: &ProfileData, mobile: bool) -> Buffer {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn desktop_identity_border_fits_its_content() {
+        let buffer = draw(&ProfileData::fallback());
+        let title_y = (0..buffer.area.height)
+            .find(|&y| {
+                (0..buffer.area.width)
+                    .map(|x| buffer[(x, y)].symbol())
+                    .collect::<String>()
+                    .contains("01 / Identity")
+            })
+            .unwrap();
+        let bottom_y = (title_y + 1..buffer.area.height)
+            .find(|&y| buffer[(2, y)].symbol() == "┗")
+            .unwrap();
+        assert_eq!(bottom_y - title_y, 8);
+    }
 
     #[test]
     fn desktop_panels_fit_all_specialties_content_inside_their_borders() {
