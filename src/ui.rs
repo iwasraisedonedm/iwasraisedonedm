@@ -12,7 +12,7 @@ use crate::{
 };
 
 pub const WIDTH: u16 = 112;
-pub const HEIGHT: u16 = 42;
+pub const HEIGHT: u16 = 35;
 const MOBILE_WIDTH: u16 = 68;
 const MOBILE_HEIGHT: u16 = 52;
 
@@ -100,10 +100,9 @@ fn draw_layout(profile: &ProfileData, mobile: bool) -> Buffer {
             module.render(panel, &mut buf, profile);
         }
     } else {
-        let [top, bottom] =
-            Layout::vertical([Constraint::Percentage(50), Constraint::Percentage(50)])
-                .spacing(1)
-                .areas::<2>(modules);
+        let [top, bottom] = Layout::vertical([Constraint::Length(14), Constraint::Length(9)])
+            .spacing(1)
+            .areas::<2>(modules);
         let top_row = Layout::horizontal([Constraint::Fill(1), Constraint::Fill(1)])
             .spacing(1)
             .areas::<2>(top);

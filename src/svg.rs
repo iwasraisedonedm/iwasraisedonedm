@@ -177,12 +177,15 @@ mod tests {
     }
 
     #[test]
-    fn draws_thick_frame_glyphs_without_a_system_font() {
-        let mut buffer = Buffer::empty(Rect::new(0, 0, 3, 1));
-        buffer.set_string(0, 0, "┏━┓", Style::default().fg(theme::BLUE));
+    fn draws_thick_frame_glyphs_toward_their_matching_edges() {
+        let mut buffer = Buffer::empty(Rect::new(0, 0, 2, 2));
+        buffer.set_string(0, 0, "┏┓", Style::default().fg(theme::BLUE));
+        buffer.set_string(0, 1, "┗┛", Style::default().fg(theme::BLUE));
         let svg = render(&buffer);
-        assert_eq!(svg.matches("<path ").count(), 3);
         assert!(svg.contains("d=\"M4.25 9V18H8.5\""));
+        assert!(svg.contains("d=\"M8.5 9H12.75V18\""));
+        assert!(svg.contains("d=\"M4.25 18V27H8.5\""));
+        assert!(svg.contains("d=\"M8.5 27H12.75V18\""));
         assert!(!svg.contains("<text x=\"0\""));
     }
 }
