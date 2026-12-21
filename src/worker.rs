@@ -6,7 +6,8 @@ use crate::{
     svg, ui,
 };
 
-const USER: &str = "iwasraisedonedm";
+const PROFILE_JSON: &str =
+    "https://raw.githubusercontent.com/iwasraisedonedm/iwasraisedonedm/main/profile.json";
 
 #[event(fetch)]
 async fn fetch(req: Request, _env: Env, _ctx: Context) -> Result<Response> {
@@ -38,13 +39,10 @@ async fn fetch(req: Request, _env: Env, _ctx: Context) -> Result<Response> {
 }
 
 async fn load_profile() -> Result<ProfileData> {
-    let user = get_json(&format!("https://api.github.com/users/{USER}")).await?;
-    Ok(ProfileData {
-        login: string(&user, "login").unwrap_or_else(|| USER.into()),
-        followers: number(&user, "followers").unwrap_or_default(),
-        public_repos: number(&user, "public_repos").unwrap_or_default(),
-        source_status: DataStatus::Live,
-    })
+    let mut profile: ProfileData = serde_json::from_value(get_json(PROFILE_JSON).await?)
+        .map_err(|err| Error::RustError(err.to_string()))?;
+    profile.source_status = DataStatus::Snapshot;
+    Ok(profile)
 }
 
 async fn get_json(url: &str) -> Result<Value> {
@@ -55,8 +53,7 @@ async fn get_json(url: &str) -> Result<Value> {
 
     let url = Url::parse(url)?;
     let headers = Headers::new();
-    headers.set("Accept", "application/vnd.github+json")?;
-    headers.set("User-Agent", "iwasraisedonedm-profile-tui")?;
+    headers.set("Accept", "application/json")?;
     let mut init = RequestInit::new();
     init.with_headers(headers);
     let request = Request::new_with_init(url.as_str(), &init)?;
@@ -91,12 +88,4 @@ fn svg_response(image: String) -> Result<Response> {
     )?;
     headers.set("X-Content-Type-Options", "nosniff")?;
     Ok(Response::ok(image)?.with_headers(headers))
-}
-
-fn string(value: &Value, key: &str) -> Option<String> {
-    value.get(key)?.as_str().map(str::to_owned)
-}
-
-fn number(value: &Value, key: &str) -> Option<u64> {
-    value.get(key)?.as_u64()
 }

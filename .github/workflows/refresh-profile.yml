@@ -1,0 +1,64 @@
+name: Refresh profile snapshot
+
+on:
+  schedule:
+    - cron: "17 0,12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const username = "iwasraisedonedm";
+            const path = "profile.json";
+
+            const { data: user } = await github.rest.users.getByUsername({ username });
+            const { data: file } = await github.rest.repos.getContent({
+              owner,
+              repo,
+              path,
+              ref: "main",
+            });
+
+            if (Array.isArray(file) || file.type !== "file") {
+              throw new Error(`${path} is not a file`);
+            }
+
+            const currentText = Buffer.from(file.content, "base64").toString("utf8");
+            const current = JSON.parse(currentText);
+            const next = {
+              ...current,
+              login: user.login,
+              followers: user.followers,
+              public_repos: user.public_repos,
+              source_status: "snapshot",
+            };
+            const content = `${JSON.stringify(next, null, 2)}\n`;
+
+            if (content === currentText) {
+              core.info("Profile snapshot is already current.");
+              return;
+            }
+
+            await github.rest.repos.createOrUpdateFileContents({
+              owner,
+              repo,
+              path,
+              message: "Refresh public profile snapshot",
+              content: Buffer.from(content, "utf8").toString("base64"),
+              sha: file.sha,
+              branch: "main",
+            });
+            core.info("Updated public profile snapshot.");
