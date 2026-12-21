@@ -25,9 +25,10 @@ impl ProfileModule for Systems {
         Paragraph::new(vec![
             Line::default(),
             stack_line("LANG  ", "Rust · Go · Python"),
-            stack_line("API   ", "FastAPI"),
+            stack_line("API   ", "FastAPI · Node.js"),
+            stack_line("DATA  ", "PostgreSQL · SQL"),
+            stack_line("OPS   ", "Docker"),
             stack_line("BUILD ", "systems integration"),
-            stack_line("AI    ", "agents · automation"),
         ])
         .render(inner, buf);
     }

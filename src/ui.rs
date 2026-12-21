@@ -49,7 +49,7 @@ pub fn draw(profile: &ProfileData) -> Buffer {
                 Style::default().fg(theme::MUTED),
             ),
         ]),
-        Line::from("AI agents  ·  workflow / automation").fg(theme::CYAN),
+        Line::from("AI agents  ·  agent / prompt / context engineering").fg(theme::CYAN),
         Line::from(format!(
             "{} public repos  ·  {} followers  ·  github.com/{}",
             profile.public_repos, profile.followers, profile.login

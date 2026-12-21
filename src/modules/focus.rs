@@ -30,11 +30,22 @@ impl ProfileModule for Focus {
             ]),
             Line::default(),
             Line::from("SYSTEMS INTEGRATION").fg(theme::CYAN).bold(),
-            Line::from("APIs · services · delivery").fg(theme::MUTED),
             Line::default(),
             Line::from(vec![
-                Span::styled("AI AGENTS  ", Style::default().fg(theme::YELLOW).bold()),
-                Span::styled("workflow / automation", Style::default().fg(theme::FG)),
+                Span::styled("WORKFLOWS  ", Style::default().fg(theme::YELLOW).bold()),
+                Span::styled("optimization · automation", Style::default().fg(theme::FG)),
+            ]),
+            Line::from(vec![
+                Span::styled("AGENTS     ", Style::default().fg(theme::GREEN).bold()),
+                Span::styled("agent engineering", Style::default().fg(theme::FG)),
+            ]),
+            Line::from(vec![
+                Span::styled("PROMPTS    ", Style::default().fg(theme::PURPLE).bold()),
+                Span::styled("prompt engineering", Style::default().fg(theme::FG)),
+            ]),
+            Line::from(vec![
+                Span::styled("CONTEXT    ", Style::default().fg(theme::CYAN).bold()),
+                Span::styled("context engineering", Style::default().fg(theme::FG)),
             ]),
         ])
         .render(inner, buf);
