@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-The Rust preview is written to `preview/profile.svg`. The Worker serves the dynamic version at `/tui.svg` and reads public GitHub account and repository details. SVG output embeds the Tiny5 font under its SIL Open Font License, so GitHub viewers get the same small pixel-style lettering without a system font dependency.
+The Rust preview is written to `preview/profile.svg`. The Worker serves the dynamic version at `/tui.svg` and reads public GitHub account and repository details. It caches upstream GitHub responses for five minutes and lets browsers and CDNs cache the rendered SVG for five minutes, with a short stale window. SVG output embeds the Tiny5 font under its SIL Open Font License, so GitHub viewers get the same small pixel-style lettering without a system font dependency.
 
 ## Add a module
 
@@ -25,4 +25,4 @@ After confirming the Cloudflare account and authenticating Wrangler, run:
 npm run deploy
 ```
 
-Then replace `YOUR_WORKER_SUBDOMAIN` in the profile README image URL with the deployed Worker host.
+The profile README uses the deployed Worker at `https://iwasraisedonedm-profile-tui.questicles.workers.dev/tui.svg`. Cloudflare Access has a public bypass scoped only to this image path; the rest of the account's Workers remain behind the existing account-member policy. Keep the Worker path and Access application destination in sync if either changes.

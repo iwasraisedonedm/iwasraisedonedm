@@ -10,7 +10,14 @@ const USER: &str = "iwasraisedonedm";
 const REPO: &str = "payram";
 
 #[event(fetch)]
-async fn fetch(_req: Request, _env: Env, _ctx: Context) -> Result<Response> {
+async fn fetch(req: Request, _env: Env, _ctx: Context) -> Result<Response> {
+    if req.method() != Method::Get {
+        return Response::error("Method not allowed", 405);
+    }
+    if req.path() != "/tui.svg" && req.path() != "/" {
+        return Response::error("Not found", 404);
+    }
+
     let profile = match load_profile().await {
         Ok(profile) => profile,
         Err(error) => {
@@ -82,7 +89,7 @@ fn svg_response(image: String) -> Result<Response> {
     headers.set("Content-Type", "image/svg+xml; charset=utf-8")?;
     headers.set(
         "Cache-Control",
-        "no-cache, no-store, must-revalidate, max-age=0",
+        "public, max-age=300, s-maxage=300, stale-while-revalidate=60",
     )?;
     headers.set("X-Content-Type-Options", "nosniff")?;
     Ok(Response::ok(image)?.with_headers(headers))

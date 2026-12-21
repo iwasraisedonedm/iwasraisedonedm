@@ -2,7 +2,7 @@
 
 # iwasraisedonedm
 
-<img src="./profile.svg" width="850" alt="A terminal-style dashboard showing my profile, featured project, and full stack development focus" />
+<img src="https://iwasraisedonedm-profile-tui.questicles.workers.dev/tui.svg" width="850" alt="A terminal-style dashboard showing my profile, featured project, and full stack development focus" />
 
 **Full stack developer** · building across the stack, from interface to deployment.
 
