@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "ascii-rest": {
+      "commit": "c0db8a4b3f4303bcb0b12aec69a695fe413f7f65",
+      "computedHash": "d1c6f18474cb3a01b1bc3c3316e224659d8cdcfb51fb23004cbc125e9e62e658",
+      "skillPath": "skills/ascii-rest/SKILL.md",
+      "source": "bas3line/ascii",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
