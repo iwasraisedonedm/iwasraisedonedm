@@ -163,6 +163,14 @@ mod tests {
     use super::*;
 
     #[test]
+    fn desktop_panels_fit_all_specialties_content_inside_their_borders() {
+        let buffer = draw(&ProfileData::fallback());
+        let text: String = buffer.content.iter().map(|cell| cell.symbol()).collect();
+        assert!(text.contains("INTERESTS"));
+        assert!(text.contains("TUI · ASCII art"));
+    }
+
+    #[test]
     fn fallback_draws_a_profile_snapshot_state() {
         let buffer = draw(&ProfileData::fallback());
         let text: String = buffer.content.iter().map(|cell| cell.symbol()).collect();

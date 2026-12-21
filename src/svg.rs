@@ -117,10 +117,10 @@ fn draw_terminal_shape(
     let path = match symbol {
         "─" | "━" => format!("M{x} {center_y}H{edge_x}"),
         "│" | "┃" => format!("M{center_x} {y}V{edge_y}"),
-        "╭" | "┏" => format!("M{center_x} {y}V{center_y}H{edge_x}"),
-        "╮" | "┓" => format!("M{x} {center_y}H{center_x}V{y}"),
-        "╰" | "┗" => format!("M{center_x} {center_y}V{edge_y}H{edge_x}"),
-        "╯" | "┛" => format!("M{x} {center_y}H{center_x}V{edge_y}"),
+        "╭" | "┏" => format!("M{center_x} {center_y}V{edge_y}M{center_x} {center_y}H{edge_x}"),
+        "╮" | "┓" => format!("M{x} {center_y}H{center_x}M{center_x} {center_y}V{edge_y}"),
+        "╰" | "┗" => format!("M{center_x} {y}V{center_y}M{center_x} {center_y}H{edge_x}"),
+        "╯" | "┛" => format!("M{x} {center_y}H{center_x}M{center_x} {center_y}V{y}"),
         "●" => {
             let _ = write!(
                 svg,
@@ -225,10 +225,10 @@ mod tests {
         buffer.set_string(0, 0, "┏┓", Style::default().fg(theme::BLUE));
         buffer.set_string(0, 1, "┗┛", Style::default().fg(theme::BLUE));
         let svg = render(&buffer);
-        assert!(svg.contains("d=\"M4.25 0V9H8.5\""));
-        assert!(svg.contains("d=\"M8.5 9H12.75V0\""));
-        assert!(svg.contains("d=\"M4.25 27V36H8.5\""));
-        assert!(svg.contains("d=\"M8.5 27H12.75V36\""));
+        assert!(svg.contains("d=\"M4.25 9V18M4.25 9H8.5\""));
+        assert!(svg.contains("d=\"M8.5 9H12.75M12.75 9V18\""));
+        assert!(svg.contains("d=\"M4.25 18V27M4.25 27H8.5\""));
+        assert!(svg.contains("d=\"M8.5 27H12.75M12.75 27V18\""));
         assert!(!svg.contains("<text x=\"0\""));
     }
 }
