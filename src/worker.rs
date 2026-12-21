@@ -2,12 +2,11 @@ use serde_json::Value;
 use worker::*;
 
 use crate::{
-    model::{DataStatus, ProfileData, RepositoryData},
+    model::{DataStatus, ProfileData},
     svg, ui,
 };
 
 const USER: &str = "iwasraisedonedm";
-const REPO: &str = "payram";
 
 #[event(fetch)]
 async fn fetch(req: Request, _env: Env, _ctx: Context) -> Result<Response> {
@@ -31,20 +30,10 @@ async fn fetch(req: Request, _env: Env, _ctx: Context) -> Result<Response> {
 
 async fn load_profile() -> Result<ProfileData> {
     let user = get_json(&format!("https://api.github.com/users/{USER}")).await?;
-    let repo = get_json(&format!("https://api.github.com/repos/{USER}/{REPO}")).await?;
     Ok(ProfileData {
         login: string(&user, "login").unwrap_or_else(|| USER.into()),
         followers: number(&user, "followers").unwrap_or_default(),
         public_repos: number(&user, "public_repos").unwrap_or_default(),
-        featured_repo: RepositoryData {
-            name: string(&repo, "name").unwrap_or_else(|| REPO.into()),
-            description: string(&repo, "description"),
-            stars: number(&repo, "stargazers_count").unwrap_or_default(),
-            language: string(&repo, "language"),
-            url: string(&repo, "html_url")
-                .unwrap_or_else(|| format!("https://github.com/{USER}/{REPO}")),
-            homepage: string(&repo, "homepage"),
-        },
         source_status: DataStatus::Live,
     })
 }

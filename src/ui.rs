@@ -91,11 +91,14 @@ pub fn draw(profile: &ProfileData) -> Buffer {
     };
     Paragraph::new(vec![
         Line::from(vec![
-            Span::styled("FEATURED  ", Style::default().fg(theme::COMMENT)),
-            Span::styled("payram", Style::default().fg(theme::GREEN).bold()),
+            Span::styled("WORKSPACE  ", Style::default().fg(theme::COMMENT)),
             Span::styled(
-                "  ·  Pay · Transfer · Manage · Track  ·  payram-six.vercel.app",
-                Style::default().fg(theme::MUTED),
+                "github.com/iwasraisedonedm",
+                Style::default().fg(theme::BLUE),
+            ),
+            Span::styled(
+                "  ·  github.com/nexusoperations",
+                Style::default().fg(theme::CYAN),
             ),
         ]),
         source_line,

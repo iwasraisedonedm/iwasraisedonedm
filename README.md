@@ -2,7 +2,7 @@
 
 # questicles · Nexus Operations
 
-<img src="https://iwasraisedonedm-profile-tui.questicles.workers.dev/tui.svg?v=stack-v2" width="980" alt="Tokyo Night terminal dashboard for questicles at Nexus Operations, showing full stack development specialties and tools" />
+<img src="https://iwasraisedonedm-profile-tui.questicles.workers.dev/tui.svg?v=stack-v3" width="980" alt="Tokyo Night terminal dashboard for questicles at Nexus Operations, showing full stack development specialties and tools" />
 
 **Full stack developer** · frontend / backend · systems integration · AI agents · workflow automation
 
@@ -21,10 +21,6 @@
 
 - **Frontend:** TypeScript, JavaScript, React, Next.js, Astro, TanStack, HTML, CSS, Tailwind CSS.
 - **Backend and systems:** Rust, Go, Python, FastAPI.
-
-## Projects
-
-- **[payram](https://github.com/iwasraisedonedm/payram)** — Pay · Transfer · Manage · Track. [Live demo](https://payram-six.vercel.app/).
 
 ## Contact
 

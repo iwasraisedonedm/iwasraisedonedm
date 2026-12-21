@@ -2,13 +2,5 @@
   "login": "iwasraisedonedm",
   "followers": 1,
   "public_repos": 2,
-  "source_status": "snapshot",
-  "featured_repo": {
-    "name": "payram",
-    "description": "Pay · Transfer · Manage · Track",
-    "stars": 0,
-    "language": null,
-    "url": "https://github.com/iwasraisedonedm/payram",
-    "homepage": "https://payram-six.vercel.app"
-  }
+  "source_status": "snapshot"
 }

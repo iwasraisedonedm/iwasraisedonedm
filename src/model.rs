@@ -5,7 +5,6 @@ pub struct ProfileData {
     pub login: String,
     pub followers: u64,
     pub public_repos: u64,
-    pub featured_repo: RepositoryData,
     #[serde(default)]
     pub source_status: DataStatus,
 }
@@ -25,27 +24,9 @@ impl ProfileData {
             login: "iwasraisedonedm".into(),
             followers: 1,
             public_repos: 2,
-            featured_repo: RepositoryData {
-                name: "payram".into(),
-                description: Some("Pay · Transfer · Manage · Track".into()),
-                stars: 0,
-                language: None,
-                url: "https://github.com/iwasraisedonedm/payram".into(),
-                homepage: Some("https://payram-six.vercel.app".into()),
-            },
             source_status: DataStatus::Snapshot,
         }
     }
-}
-
-#[derive(Clone, Debug, Default, Deserialize)]
-pub struct RepositoryData {
-    pub name: String,
-    pub description: Option<String>,
-    pub stars: u64,
-    pub language: Option<String>,
-    pub url: String,
-    pub homepage: Option<String>,
 }
 
 #[cfg(test)]
@@ -56,11 +37,7 @@ mod tests {
     fn fallback_contains_only_public_profile_details() {
         let profile = ProfileData::fallback();
         assert_eq!(profile.login, "iwasraisedonedm");
-        assert_eq!(profile.featured_repo.name, "payram");
-        assert_eq!(
-            profile.featured_repo.url,
-            "https://github.com/iwasraisedonedm/payram"
-        );
+        assert_eq!(profile.public_repos, 2);
         assert_eq!(profile.source_status, DataStatus::Snapshot);
     }
 }
