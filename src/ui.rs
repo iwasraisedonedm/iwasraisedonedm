@@ -14,7 +14,7 @@ use crate::{
 pub const WIDTH: u16 = 112;
 pub const HEIGHT: u16 = 42;
 const MOBILE_WIDTH: u16 = 68;
-const MOBILE_HEIGHT: u16 = 69;
+const MOBILE_HEIGHT: u16 = 52;
 
 pub fn draw(profile: &ProfileData) -> Buffer {
     draw_layout(profile, false)
@@ -88,9 +88,14 @@ fn draw_layout(profile: &ProfileData, mobile: bool) -> Buffer {
     Paragraph::new(intro_lines).render(intro, &mut buf);
 
     if mobile {
-        let panels = Layout::vertical([Constraint::Fill(1); 4])
-            .spacing(1)
-            .areas::<4>(modules);
+        let panels = Layout::vertical([
+            Constraint::Length(9),
+            Constraint::Length(14),
+            Constraint::Length(7),
+            Constraint::Length(8),
+        ])
+        .spacing(1)
+        .areas::<4>(modules);
         for (module, panel) in crate::modules::registry().into_iter().zip(panels) {
             module.render(panel, &mut buf, profile);
         }

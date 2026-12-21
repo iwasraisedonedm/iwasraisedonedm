@@ -5,22 +5,28 @@ use ratatui::{buffer::Buffer, style::Color};
 
 use crate::theme;
 
-const CELL_W: f32 = 8.5;
+const DESKTOP_CELL_W: f32 = 8.5;
+const MOBILE_CELL_W: f32 = 9.6;
 const DESKTOP_CELL_H: f32 = 18.0;
-const MOBILE_CELL_H: f32 = 24.0;
+const MOBILE_CELL_H: f32 = 22.0;
 const PAD: f32 = 12.0;
 const JETBRAINS_MONO: &[u8] = include_bytes!("../assets/JetBrainsMono-Latin.woff2");
 
 pub fn render(buffer: &Buffer) -> String {
-    let mobile = buffer.area.width == 68 && buffer.area.height == 69;
+    let mobile = buffer.area.width == 68 && buffer.area.height == 52;
+    let cell_w = if mobile {
+        MOBILE_CELL_W
+    } else {
+        DESKTOP_CELL_W
+    };
     let cell_h = if mobile {
         MOBILE_CELL_H
     } else {
         DESKTOP_CELL_H
     };
-    let font_size = if mobile { 18 } else { 12 };
-    let baseline = if mobile { 20.0 } else { 14.0 };
-    let width = buffer.area.width as f32 * CELL_W + PAD * 2.0;
+    let font_size = if mobile { 16 } else { 12 };
+    let baseline = if mobile { 18.0 } else { 14.0 };
+    let width = buffer.area.width as f32 * cell_w + PAD * 2.0;
     let height = buffer.area.height as f32 * cell_h + PAD * 2.0;
     let font = STANDARD.encode(JETBRAINS_MONO);
     let background = to_rgb(theme::BG).unwrap_or_else(|| "#1A1B26".into());
@@ -33,12 +39,12 @@ pub fn render(buffer: &Buffer) -> String {
     for y in buffer.area.top()..buffer.area.bottom() {
         for x in buffer.area.left()..buffer.area.right() {
             let cell = &buffer[(x, y)];
-            let px = (x - buffer.area.left()) as f32 * CELL_W;
+            let px = (x - buffer.area.left()) as f32 * cell_w;
             let py = (y - buffer.area.top()) as f32 * cell_h;
             if let Some(rgb) = to_rgb(cell.bg) {
                 let _ = write!(
                     svg,
-                    r#"<rect x="{px}" y="{py}" width="{CELL_W}" height="{cell_h}" fill="{rgb}"/>"#
+                    r#"<rect x="{px}" y="{py}" width="{cell_w}" height="{cell_h}" fill="{rgb}"/>"#
                 );
             }
 
@@ -47,7 +53,7 @@ pub fn render(buffer: &Buffer) -> String {
                 continue;
             }
             let color = to_rgb(cell.fg).unwrap_or_else(|| "#C0CAF5".into());
-            if draw_terminal_shape(&mut svg, symbol, px, py, cell_h, &color) {
+            if draw_terminal_shape(&mut svg, symbol, px, py, cell_w, cell_h, &color) {
                 continue;
             }
             let _ = write!(
@@ -67,24 +73,25 @@ fn draw_terminal_shape(
     symbol: &str,
     x: f32,
     y: f32,
+    cell_w: f32,
     cell_h: f32,
     color: &str,
 ) -> bool {
-    let center_x = x + CELL_W / 2.0;
+    let center_x = x + cell_w / 2.0;
     let center_y = y + cell_h / 2.0;
-    let edge_x = x + CELL_W;
+    let edge_x = x + cell_w;
     let edge_y = y + cell_h;
     let path = match symbol {
         "─" | "━" => format!("M{x} {center_y}H{edge_x}"),
         "│" | "┃" => format!("M{center_x} {y}V{edge_y}"),
-        "╭" => format!("M{center_x} {edge_y}V{center_y}H{edge_x}"),
-        "╮" => format!("M{x} {center_y}H{center_x}V{edge_y}"),
-        "╰" => format!("M{center_x} {y}V{center_y}H{edge_x}"),
-        "╯" => format!("M{x} {center_y}H{center_x}V{y}"),
-        "┏" => format!("M{center_x} {edge_y}V{center_y}H{edge_x}"),
-        "┓" => format!("M{x} {center_y}H{center_x}V{edge_y}"),
-        "┗" => format!("M{center_x} {y}V{center_y}H{edge_x}"),
-        "┛" => format!("M{x} {center_y}H{center_x}V{y}"),
+        "╭" => format!("M{center_x} {y}V{center_y}H{edge_x}"),
+        "╮" => format!("M{x} {center_y}H{center_x}V{y}"),
+        "╰" => format!("M{center_x} {edge_y}V{center_y}H{edge_x}"),
+        "╯" => format!("M{x} {center_y}H{center_x}V{edge_y}"),
+        "┏" => format!("M{center_x} {y}V{center_y}H{edge_x}"),
+        "┓" => format!("M{x} {center_y}H{center_x}V{y}"),
+        "┗" => format!("M{center_x} {edge_y}V{center_y}H{edge_x}"),
+        "┛" => format!("M{x} {center_y}H{center_x}V{edge_y}"),
         "●" => {
             let _ = write!(
                 svg,
@@ -161,8 +168,8 @@ mod tests {
         let mut buffer = Buffer::empty(Rect::new(0, 0, 68, 69));
         buffer.set_string(0, 0, "Mobile", Style::default().fg(Color::White));
         let svg = render(&buffer);
-        assert!(svg.contains("width=\"602\" height=\"1680\""));
-        assert!(svg.contains("font-size=\"18\""));
+        assert!(svg.contains("width=\"676.8\" height=\"1168\""));
+        assert!(svg.contains("font-size=\"16\""));
     }
 
     #[test]
