@@ -8,9 +8,9 @@
 </p>
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://iwasraisedonedm-profile-tui.questicles.workers.dev/tui.svg?layout=mobile&amp;theme=dark&amp;v=tokyo-blue-v4" />
-  <source media="(max-width: 600px)" srcset="https://iwasraisedonedm-profile-tui.questicles.workers.dev/tui.svg?layout=mobile&amp;v=tokyo-blue-v4" />
-  <source media="(prefers-color-scheme: dark)" srcset="https://iwasraisedonedm-profile-tui.questicles.workers.dev/tui.svg?theme=dark&amp;v=tokyo-blue-v4" />
-  <img src="https://iwasraisedonedm-profile-tui.questicles.workers.dev/tui.svg?v=tokyo-blue-v4" width="980" alt="questicles at Nexus Operations: full stack web development and design; TypeScript, JavaScript, React, Next.js, Astro, TanStack, HTML, CSS, Tailwind CSS, Rust, Go, Python, FastAPI, Node.js, PostgreSQL, SQL, Docker; systems integration, optimized workflows, automation, context and prompt engineering, AI agents; TUI and ASCII art interests." />
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://iwasraisedonedm-profile-tui.questicles.workers.dev/tui.svg?layout=mobile&amp;theme=dark&amp;v=tokyo-blue-v5" />
+  <source media="(max-width: 600px)" srcset="https://iwasraisedonedm-profile-tui.questicles.workers.dev/tui.svg?layout=mobile&amp;v=tokyo-blue-v5" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://iwasraisedonedm-profile-tui.questicles.workers.dev/tui.svg?theme=dark&amp;v=tokyo-blue-v5" />
+  <img src="https://iwasraisedonedm-profile-tui.questicles.workers.dev/tui.svg?v=tokyo-blue-v5" width="980" alt="questicles at Nexus Operations: full stack web development and design; TypeScript, JavaScript, React, Next.js, Astro, TanStack, HTML, CSS, Tailwind CSS, Rust, Go, Python, FastAPI, Node.js, PostgreSQL, SQL, Docker; systems integration, optimized workflows, automation, context and prompt engineering, AI agents; TUI and ASCII art interests." />
 </picture>
 

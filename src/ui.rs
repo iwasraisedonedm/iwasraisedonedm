@@ -100,9 +100,14 @@ fn draw_layout(profile: &ProfileData, mobile: bool) -> Buffer {
             module.render(panel, &mut buf, profile);
         }
     } else {
-        let [left, right] = Layout::horizontal([Constraint::Fill(1), Constraint::Fill(1)])
-            .spacing(1)
-            .areas::<2>(modules);
+        let [_, left, right, _] = Layout::horizontal([
+            Constraint::Fill(1),
+            Constraint::Length(42),
+            Constraint::Length(42),
+            Constraint::Fill(1),
+        ])
+        .spacing(1)
+        .areas::<4>(modules);
         let left_panels = Layout::vertical([
             Constraint::Length(9),
             Constraint::Length(7),
@@ -176,6 +181,26 @@ mod tests {
     use super::*;
 
     #[test]
+    fn desktop_panels_are_narrow_enough_to_wrap_their_content() {
+        let buffer = draw(&ProfileData::fallback());
+        let title_y = (0..buffer.area.height)
+            .find(|&y| {
+                (0..buffer.area.width)
+                    .map(|x| buffer[(x, y)].symbol())
+                    .collect::<String>()
+                    .contains("01 / Identity")
+            })
+            .unwrap();
+        let left = (0..buffer.area.width)
+            .find(|&x| buffer[(x, title_y)].symbol() == "┏")
+            .unwrap();
+        let right = (0..buffer.area.width)
+            .find(|&x| buffer[(x, title_y)].symbol() == "┓")
+            .unwrap();
+        assert_eq!(right - left + 1, 42);
+    }
+
+    #[test]
     fn desktop_identity_border_fits_its_content() {
         let buffer = draw(&ProfileData::fallback());
         let title_y = (0..buffer.area.height)
@@ -186,8 +211,11 @@ mod tests {
                     .contains("01 / Identity")
             })
             .unwrap();
+        let left = (0..buffer.area.width)
+            .find(|&x| buffer[(x, title_y)].symbol() == "┏")
+            .unwrap();
         let bottom_y = (title_y + 1..buffer.area.height)
-            .find(|&y| buffer[(2, y)].symbol() == "┗")
+            .find(|&y| buffer[(left, y)].symbol() == "┗")
             .unwrap();
         assert_eq!(bottom_y - title_y, 8);
     }
