@@ -1,0 +1,21 @@
+name: Profile bug report
+description: Report an issue with the profile README, dashboard SVG, or local preview.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public issue. For vulnerabilities, [report privately](https://github.com/iwasraisedonedm/iwasraisedonedm/security/advisories/new). Do not include tokens or private information.
+  - type: input
+    id: environment
+    attributes:
+      label: Affected URL or local environment
+      description: Include the browser, theme, and desktop or mobile layout if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Steps, actual behavior, and expected behavior
+      description: Include a sanitized screenshot if the problem is visual.
+    validations:
+      required: true
